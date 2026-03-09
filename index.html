@@ -7,336 +7,98 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
 :root {
-  --black: #0d0d0d;
-  --white: #f8f7f4;
-  --gray: #6b7280;
-  --light: #e8e5df;
-  --accent: #1a3a5c;
-  --accent2: #c8a96e;
-  --mid: #2d3748;
+  --black: #0d0d0d; --white: #f8f7f4; --gray: #6b7280;
+  --light: #e8e5df; --accent: #1a3a5c; --accent2: #c8a96e; --mid: #2d3748;
 }
-
 html { scroll-behavior: smooth; }
-
-body {
-  background: var(--white);
-  color: var(--black);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-/* NAV */
-nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  background: rgba(248,247,244,0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--light);
-  z-index: 100;
-  padding: 0 60px;
-  height: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.nav-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px; letter-spacing: 0.5px;
-  color: var(--accent);
-}
+body { background: var(--white); color: var(--black); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; }
+nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(248,247,244,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--light); z-index: 100; padding: 0 60px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-name { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: 0.5px; color: var(--accent); }
 .nav-links { display: flex; gap: 36px; list-style: none; }
-.nav-links a {
-  font-size: 13px; font-weight: 500;
-  letter-spacing: 1px; text-transform: uppercase;
-  color: var(--gray); text-decoration: none;
-  transition: color 0.2s;
-}
+.nav-links a { font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color 0.2s; }
 .nav-links a:hover { color: var(--black); }
-
-/* HERO */
-.hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding-top: 64px;
-}
-.hero-left {
-  background: var(--accent);
-  padding: 80px 60px;
-  display: flex; flex-direction: column; justify-content: center;
-  position: relative; overflow: hidden;
-}
-.hero-left::after {
-  content: '';
-  position: absolute; bottom: -80px; right: -80px;
-  width: 320px; height: 320px;
-  border: 1px solid rgba(200,169,110,0.2);
-  border-radius: 50%;
-}
-.hero-left::before {
-  content: '';
-  position: absolute; top: -40px; left: -40px;
-  width: 200px; height: 200px;
-  border: 1px solid rgba(200,169,110,0.1);
-  border-radius: 50%;
-}
-
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--accent2);
-  margin-bottom: 32px;
-}
-.hero-tag span {
-  display: block; width: 24px; height: 1px;
-  background: var(--accent2);
-}
-
-.hero-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(48px, 5vw, 72px);
-  line-height: 1.05;
-  color: var(--white);
-  margin-bottom: 8px;
-}
-.hero-name em {
-  font-style: italic;
-  color: var(--accent2);
-}
-
-.hero-title {
-  font-size: 15px; font-weight: 300;
-  color: rgba(248,247,244,0.6);
-  letter-spacing: 2px; text-transform: uppercase;
-  margin-bottom: 40px;
-}
-
-.hero-desc {
-  font-size: 16px; line-height: 1.8;
-  color: rgba(248,247,244,0.75);
-  font-weight: 300;
-  max-width: 420px;
-  margin-bottom: 48px;
-  border-left: 2px solid var(--accent2);
-  padding-left: 20px;
-}
-
-.hero-badges {
-  display: flex; flex-wrap: wrap; gap: 10px;
-}
-.badge {
-  padding: 6px 14px;
-  border: 1px solid rgba(200,169,110,0.4);
-  color: var(--accent2);
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  font-weight: 500;
-}
-
-.hero-right {
-  background: var(--white);
-  padding: 80px 60px;
-  display: flex; flex-direction: column; justify-content: center;
-}
-
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 64px; }
+.hero-left { background: var(--accent); padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+.hero-left::after { content: ''; position: absolute; bottom: -80px; right: -80px; width: 320px; height: 320px; border: 1px solid rgba(200,169,110,0.2); border-radius: 50%; }
+.hero-left::before { content: ''; position: absolute; top: -40px; left: -40px; width: 200px; height: 200px; border: 1px solid rgba(200,169,110,0.1); border-radius: 50%; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent2); margin-bottom: 32px; }
+.hero-tag span { display: block; width: 24px; height: 1px; background: var(--accent2); }
+.hero-name { font-family: 'DM Serif Display', serif; font-size: clamp(48px, 5vw, 72px); line-height: 1.05; color: var(--white); margin-bottom: 8px; }
+.hero-title { font-size: 15px; font-weight: 300; color: rgba(248,247,244,0.6); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; }
+.hero-desc { font-size: 16px; line-height: 1.8; color: rgba(248,247,244,0.75); font-weight: 300; max-width: 420px; margin-bottom: 48px; border-left: 2px solid var(--accent2); padding-left: 20px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.badge { padding: 6px 14px; border: 1px solid rgba(200,169,110,0.4); color: var(--accent2); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; }
+.hero-right { background: var(--white); padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; }
 .stats-block { margin-bottom: 60px; }
-.stats-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 1px; background: var(--light);
-  border: 1px solid var(--light);
-  margin-top: 32px;
-}
-.stat-item {
-  background: var(--white);
-  padding: 32px 28px;
-}
-.stat-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 48px; line-height: 1;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--light); border: 1px solid var(--light); margin-top: 32px; }
+.stat-item { background: var(--white); padding: 32px 28px; }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 48px; line-height: 1; color: var(--accent); margin-bottom: 6px; }
 .stat-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); }
-
-.hero-cta-block { }
-.section-mini-label {
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--gray); margin-bottom: 16px;
-}
+.section-mini-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 16px; }
 .cert-list { list-style: none; }
-.cert-item {
-  display: flex; align-items: flex-start; gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--light);
-  font-size: 14px; color: var(--mid);
-}
-.cert-item::before {
-  content: '✓';
-  color: var(--accent2);
-  font-weight: 600; flex-shrink: 0;
-  margin-top: 1px;
-}
+.cert-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--light); font-size: 14px; color: var(--mid); }
+.cert-item::before { content: '✓'; color: var(--accent2); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
 .cert-year { font-size: 11px; color: var(--gray); margin-top: 2px; display: block; }
-
-/* SECTIONS */
 .section { padding: 100px 60px; }
 .section-alt { background: var(--black); color: var(--white); }
-
 .section-header { margin-bottom: 64px; }
-.section-label {
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--accent2); margin-bottom: 12px;
-  display: flex; align-items: center; gap: 12px;
-}
-.section-label::before {
-  content: ''; width: 24px; height: 1px; background: var(--accent2);
-}
-.section-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.1;
-}
-
-/* EXPERTISE */
-.expertise-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px; background: var(--light);
-}
-.expertise-card {
-  background: var(--white);
-  padding: 40px 36px;
-  transition: background 0.3s;
-  position: relative;
-}
+.section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent2); }
+.section-title { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 4vw, 52px); line-height: 1.1; }
+.expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--light); }
+.expertise-card { background: var(--white); padding: 40px 36px; transition: background 0.3s; position: relative; }
 .expertise-card:hover { background: #f0ede6; }
-.expertise-card::after {
-  content: '';
-  position: absolute; bottom: 0; left: 36px; right: 36px;
-  height: 2px; background: var(--accent);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 0.4s ease;
-}
+.expertise-card::after { content: ''; position: absolute; bottom: 0; left: 36px; right: 36px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
 .expertise-card:hover::after { transform: scaleX(1); }
 .exp-num { font-size: 11px; letter-spacing: 2px; color: var(--gray); margin-bottom: 20px; text-transform: uppercase; }
 .exp-title { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 14px; color: var(--accent); }
 .exp-text { font-size: 14px; color: var(--gray); line-height: 1.7; font-weight: 300; }
-
-/* EXPERIENCE */
 .experience-list { max-width: 800px; }
-.exp-item {
-  display: grid; grid-template-columns: 160px 1fr;
-  gap: 40px;
-  padding: 48px 0;
-  border-bottom: 1px solid rgba(248,247,244,0.1);
-}
+.exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 40px; padding: 48px 0; border-bottom: 1px solid rgba(248,247,244,0.1); }
 .exp-item:last-child { border-bottom: none; }
 .exp-period { font-size: 12px; letter-spacing: 1px; color: rgba(248,247,244,0.35); text-transform: uppercase; line-height: 1.6; }
 .exp-company { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); margin-bottom: 4px; }
 .exp-role { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--white); margin-bottom: 16px; }
 .exp-details { list-style: none; }
-.exp-details li {
-  font-size: 14px; color: rgba(248,247,244,0.6);
-  padding: 5px 0; padding-left: 16px; position: relative;
-  font-weight: 300; line-height: 1.6;
-}
-.exp-details li::before {
-  content: '—';
-  position: absolute; left: 0;
-  color: var(--accent2);
-}
-
-/* SKILLS */
+.exp-details li { font-size: 14px; color: rgba(248,247,244,0.6); padding: 5px 0; padding-left: 16px; position: relative; font-weight: 300; line-height: 1.6; }
+.exp-details li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); }
 .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .skills-group { margin-bottom: 40px; }
-.skills-group-title {
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--gray); margin-bottom: 20px;
-  padding-bottom: 12px; border-bottom: 1px solid var(--light);
-}
+.skills-group-title { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--light); }
 .skill-bar { margin-bottom: 16px; }
 .skill-name { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
 .skill-pct { color: var(--gray); font-weight: 300; }
 .skill-track { height: 2px; background: var(--light); position: relative; }
 .skill-fill { height: 100%; background: var(--accent); transition: width 1.2s ease; width: 0; }
-
 .tools-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.tool-tag {
-  padding: 8px 16px;
-  background: var(--white);
-  border: 1px solid var(--light);
-  font-size: 13px; font-weight: 500;
-  color: var(--mid);
-  transition: all 0.2s;
-}
+.tool-tag { padding: 8px 16px; background: var(--white); border: 1px solid var(--light); font-size: 13px; font-weight: 500; color: var(--mid); transition: all 0.2s; }
 .tool-tag:hover { border-color: var(--accent); color: var(--accent); }
-
-/* CONTACT */
 .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-.contact-tagline {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.2; margin-bottom: 24px;
-}
+.contact-tagline { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; margin-bottom: 24px; }
 .contact-tagline em { font-style: italic; color: var(--accent2); }
 .contact-sub { color: var(--gray); font-weight: 300; line-height: 1.8; margin-bottom: 40px; font-size: 15px; }
 .contact-links { display: flex; flex-direction: column; gap: 16px; }
-.contact-link {
-  display: flex; align-items: center; gap: 16px;
-  font-size: 15px; color: var(--black); text-decoration: none;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--light);
-  transition: color 0.2s;
-}
+.contact-link { display: flex; align-items: center; gap: 16px; font-size: 15px; color: var(--black); text-decoration: none; padding: 16px 0; border-bottom: 1px solid var(--light); transition: color 0.2s; }
 .contact-link:hover { color: var(--accent); }
 .contact-link-icon { font-size: 18px; color: var(--accent2); }
 .contact-link-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray); }
-
-.contact-form-area {
-  background: var(--black);
-  padding: 48px;
-}
+.contact-form-area { background: var(--black); padding: 48px; }
 .form-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--white); margin-bottom: 32px; }
 .form-row { margin-bottom: 20px; }
 .form-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 8px; }
-.form-input {
-  width: 100%; padding: 14px 16px;
-  background: rgba(248,247,244,0.05);
-  border: 1px solid rgba(248,247,244,0.1);
-  color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-}
+.form-input { width: 100%; padding: 14px 16px; background: rgba(248,247,244,0.05); border: 1px solid rgba(248,247,244,0.1); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
 .form-input:focus { border-color: var(--accent2); }
 .form-input::placeholder { color: rgba(248,247,244,0.2); }
 textarea.form-input { resize: vertical; min-height: 120px; }
-.btn-send {
-  width: 100%; padding: 16px;
-  background: var(--accent2); color: var(--black);
-  border: none; font-family: 'DM Sans', sans-serif;
-  font-size: 13px; font-weight: 600; letter-spacing: 2px;
-  text-transform: uppercase; cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
-  margin-top: 8px;
-}
+.btn-send { width: 100%; padding: 16px; background: var(--accent2); color: var(--black); border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 8px; }
 .btn-send:hover { background: #b8944f; transform: translateY(-1px); }
-
-/* FOOTER */
-footer {
-  background: var(--black);
-  border-top: 1px solid rgba(248,247,244,0.08);
-  padding: 32px 60px;
-  display: flex; justify-content: space-between; align-items: center;
-}
+.btn-send:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+footer { background: var(--black); border-top: 1px solid rgba(248,247,244,0.08); padding: 32px 60px; display: flex; justify-content: space-between; align-items: center; }
 .footer-name { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--white); }
 .footer-copy { font-size: 12px; color: rgba(248,247,244,0.3); }
-
-/* ANIMATIONS */
-.reveal {
-  opacity: 0; transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
-
 @media (max-width: 900px) {
   nav { padding: 0 24px; }
   .nav-links { display: none; }
@@ -362,7 +124,6 @@ footer {
   </ul>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-left">
     <div class="hero-tag"><span></span>Available for new opportunities</div>
@@ -377,27 +138,14 @@ footer {
       <span class="badge">ICP-ATF</span>
     </div>
   </div>
-
   <div class="hero-right">
     <div class="stats-block">
       <div class="section-mini-label">By the numbers</div>
       <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Years in management</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">4+</div>
-          <div class="stat-label">Years in IT PM</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">22</div>
-          <div class="stat-label">People led at once</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">5</div>
-          <div class="stat-label">Certifications</div>
-        </div>
+        <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years in management</div></div>
+        <div class="stat-item"><div class="stat-num">4+</div><div class="stat-label">Years in IT PM</div></div>
+        <div class="stat-item"><div class="stat-num">22</div><div class="stat-label">People led at once</div></div>
+        <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Certifications</div></div>
       </div>
     </div>
     <div class="hero-cta-block">
@@ -412,47 +160,21 @@ footer {
   </div>
 </section>
 
-<!-- EXPERTISE -->
 <section class="section" id="expertise">
   <div class="section-header reveal">
     <div class="section-label">What I do</div>
     <h2 class="section-title">Core Expertise</h2>
   </div>
   <div class="expertise-grid reveal">
-    <div class="expertise-card">
-      <div class="exp-num">01</div>
-      <div class="exp-title">Scrum Mastery</div>
-      <p class="exp-text">Implementing the Scrum framework according to the Scrum Guide. Facilitating all Scrum ceremonies: sprint planning, daily stand-ups, reviews and retrospectives.</p>
-    </div>
-    <div class="expertise-card">
-      <div class="exp-num">02</div>
-      <div class="exp-title">Team Leadership</div>
-      <p class="exp-text">Managing up to 22 people simultaneously across multiple projects. Fostering self-organization, removing impediments and building high-performing teams.</p>
-    </div>
-    <div class="expertise-card">
-      <div class="exp-num">03</div>
-      <div class="exp-title">Agile Coaching</div>
-      <p class="exp-text">Coaching team members in Agile frameworks. Guiding development teams to higher Scrum maturity through hands-on facilitation and continuous improvement.</p>
-    </div>
-    <div class="expertise-card">
-      <div class="exp-num">04</div>
-      <div class="exp-title">Project Management</div>
-      <p class="exp-text">Leading projects from planning through execution, monitoring and control. Risk management including RBS, SWOT analysis and decision tree analysis.</p>
-    </div>
-    <div class="expertise-card">
-      <div class="exp-num">05</div>
-      <div class="exp-title">Stakeholder Management</div>
-      <p class="exp-text">Meeting external and internal stakeholders' expectations. Acting as point of contact for external communications and facilitating effective collaboration.</p>
-    </div>
-    <div class="expertise-card">
-      <div class="exp-num">06</div>
-      <div class="exp-title">Delivery Excellence</div>
-      <p class="exp-text">Consistent track record of successful on-time project delivery. Monitoring progress with Burndown charts, milestone tracking and quality metrics.</p>
-    </div>
+    <div class="expertise-card"><div class="exp-num">01</div><div class="exp-title">Scrum Mastery</div><p class="exp-text">Implementing the Scrum framework according to the Scrum Guide. Facilitating all Scrum ceremonies: sprint planning, daily stand-ups, reviews and retrospectives.</p></div>
+    <div class="expertise-card"><div class="exp-num">02</div><div class="exp-title">Team Leadership</div><p class="exp-text">Managing up to 22 people simultaneously across multiple projects. Fostering self-organization, removing impediments and building high-performing teams.</p></div>
+    <div class="expertise-card"><div class="exp-num">03</div><div class="exp-title">Agile Coaching</div><p class="exp-text">Coaching team members in Agile frameworks. Guiding development teams to higher Scrum maturity through hands-on facilitation and continuous improvement.</p></div>
+    <div class="expertise-card"><div class="exp-num">04</div><div class="exp-title">Project Management</div><p class="exp-text">Leading projects from planning through execution, monitoring and control. Risk management including RBS, SWOT analysis and decision tree analysis.</p></div>
+    <div class="expertise-card"><div class="exp-num">05</div><div class="exp-title">Stakeholder Management</div><p class="exp-text">Meeting external and internal stakeholders' expectations. Acting as point of contact for external communications and facilitating effective collaboration.</p></div>
+    <div class="expertise-card"><div class="exp-num">06</div><div class="exp-title">Delivery Excellence</div><p class="exp-text">Consistent track record of successful on-time project delivery. Monitoring progress with Burndown charts, milestone tracking and quality metrics.</p></div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section class="section section-alt" id="experience">
   <div class="section-header reveal">
     <div class="section-label">Career path</div>
@@ -501,7 +223,6 @@ footer {
   </div>
 </section>
 
-<!-- SKILLS -->
 <section class="section" id="skills">
   <div class="section-header reveal">
     <div class="section-label">Capabilities</div>
@@ -511,53 +232,26 @@ footer {
     <div>
       <div class="skills-group">
         <div class="skills-group-title">Agile Frameworks</div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>Scrum</span><span class="skill-pct">Expert</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="96"></div></div>
-        </div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>Kanban</span><span class="skill-pct">Advanced</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
-        </div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>LeSS (Large-Scale Scrum)</span><span class="skill-pct">Advanced</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
-        </div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>Agile Facilitation</span><span class="skill-pct">Expert</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
-        </div>
+        <div class="skill-bar"><div class="skill-name"><span>Scrum</span><span class="skill-pct">Expert</span></div><div class="skill-track"><div class="skill-fill" data-width="96"></div></div></div>
+        <div class="skill-bar"><div class="skill-name"><span>Kanban</span><span class="skill-pct">Advanced</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-bar"><div class="skill-name"><span>LeSS (Large-Scale Scrum)</span><span class="skill-pct">Advanced</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-bar"><div class="skill-name"><span>Agile Facilitation</span><span class="skill-pct">Expert</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
       </div>
       <div class="skills-group">
         <div class="skills-group-title">Management</div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>Risk Management</span><span class="skill-pct">Advanced</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
-        </div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>Stakeholder Management</span><span class="skill-pct">Advanced</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
-        </div>
-        <div class="skill-bar">
-          <div class="skill-name"><span>Team Coaching</span><span class="skill-pct">Expert</span></div>
-          <div class="skill-track"><div class="skill-fill" data-width="94"></div></div>
-        </div>
+        <div class="skill-bar"><div class="skill-name"><span>Risk Management</span><span class="skill-pct">Advanced</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+        <div class="skill-bar"><div class="skill-name"><span>Stakeholder Management</span><span class="skill-pct">Advanced</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-bar"><div class="skill-name"><span>Team Coaching</span><span class="skill-pct">Expert</span></div><div class="skill-track"><div class="skill-fill" data-width="94"></div></div></div>
       </div>
     </div>
     <div>
       <div class="skills-group">
         <div class="skills-group-title">Tools</div>
         <div class="tools-grid">
-          <span class="tool-tag">Jira</span>
-          <span class="tool-tag">Confluence</span>
-          <span class="tool-tag">Miro</span>
-          <span class="tool-tag">MS Project</span>
-          <span class="tool-tag">Scrum Guide</span>
-          <span class="tool-tag">Burndown Charts</span>
-          <span class="tool-tag">WBS</span>
-          <span class="tool-tag">SWOT Analysis</span>
-          <span class="tool-tag">Decision Tree</span>
-          <span class="tool-tag">Backlog Refinement</span>
+          <span class="tool-tag">Jira</span><span class="tool-tag">Confluence</span><span class="tool-tag">Miro</span>
+          <span class="tool-tag">MS Project</span><span class="tool-tag">Burndown Charts</span>
+          <span class="tool-tag">WBS</span><span class="tool-tag">SWOT Analysis</span>
+          <span class="tool-tag">Decision Tree</span><span class="tool-tag">Backlog Refinement</span>
         </div>
       </div>
       <div class="skills-group" style="margin-top:32px">
@@ -573,7 +267,6 @@ footer {
   </div>
 </section>
 
-<!-- CONTACT -->
 <section class="section" id="contact" style="background: var(--white);">
   <div class="section-header reveal">
     <div class="section-label">Get in touch</div>
@@ -584,32 +277,23 @@ footer {
       <p class="contact-tagline">Open to new <em>challenges</em> and collaborations.</p>
       <p class="contact-sub">Whether you're looking for a Scrum Master to lead your team or want to discuss Agile transformation — I'd be glad to talk.</p>
       <div class="contact-links">
-        <a href="/cdn-cgi/l/email-protection#472e262928313e242f69262923352e2e07202a262e2b6924282a" class="contact-link">
+        <a href="mailto:ianovych.andrii@gmail.com" class="contact-link">
           <span class="contact-link-icon">✉</span>
-          <div>
-            <div class="contact-link-label">Email</div>
-            <div><span class="__cf_email__" data-cfemail="1178707f7e676872793f707f7563787851767c70787d3f727e7c">[email&#160;protected]</span></div>
-          </div>
+          <div><div class="contact-link-label">Email</div><div>ianovych.andrii@gmail.com</div></div>
         </a>
         <a href="https://www.linkedin.com/in/andriy-yanovych-2815121a2/" class="contact-link" target="_blank">
           <span class="contact-link-icon">in</span>
-          <div>
-            <div class="contact-link-label">LinkedIn</div>
-            <div>Andrii Ianovych</div>
-          </div>
+          <div><div class="contact-link-label">LinkedIn</div><div>Andrii Ianovych</div></div>
         </a>
         <a href="https://bcert.me/sdhnbozyw" class="contact-link" target="_blank">
           <span class="contact-link-icon">✓</span>
-          <div>
-            <div class="contact-link-label">Certification</div>
-            <div>Certified ScrumMaster® (CSM®)</div>
-          </div>
+          <div><div class="contact-link-label">Certification</div><div>Certified ScrumMaster® (CSM®)</div></div>
         </a>
       </div>
     </div>
     <div class="contact-form-area">
       <div class="form-title">Send a message</div>
-      <div id="form-success" style="display:none; padding:24px; background:rgba(200,169,110,0.15); border:1px solid var(--accent2); color:var(--accent2); font-size:14px; letter-spacing:1px; text-align:center; margin-bottom:20px;">
+      <div id="form-success" style="display:none; padding:24px; background:rgba(200,169,110,0.15); border:1px solid var(--accent2); color:var(--accent2); font-size:14px; text-align:center; margin-bottom:20px;">
         ✓ Message sent! I'll get back to you soon.
       </div>
       <form id="contact-form">
@@ -636,46 +320,52 @@ footer {
   <div class="footer-copy">© 2025 · Scrum Master &amp; Agile Leader</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.05 });
   reveals.forEach(el => obs.observe(el));
 
-  // Formspree contact form
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('.btn-send');
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      const data = new FormData(contactForm);
-      try {
-        const response = await fetch('https://formspree.io/f/mgononnd', {
-          method: 'POST', body: data,
-          headers: { 'Accept': 'application/json' }
-        });
-        if (response.ok) {
-          contactForm.style.display = 'none';
-          document.getElementById('form-success').style.display = 'block';
-        } else {
-          btn.textContent = 'Error. Try again →';
-          btn.disabled = false;
-        }
-      } catch(err) {
+  // Skill bars
+  const bars = document.querySelectorAll('.skill-fill');
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.width = e.target.dataset.width + '%';
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObs.observe(b));
+
+  // Formspree
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-send');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formspree.io/f/mgononnd', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      } else {
         btn.textContent = 'Error. Try again →';
         btn.disabled = false;
       }
-    });
-  }
-
-  // Skill bars animate on scroll
-  const bars = document.querySelectorAll('.skill-fill');
-  const barObs = new Inter
+    } catch(err) {
+      btn.textContent = 'Error. Try again →';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
