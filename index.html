@@ -584,11 +584,11 @@ footer {
       <p class="contact-tagline">Open to new <em>challenges</em> and collaborations.</p>
       <p class="contact-sub">Whether you're looking for a Scrum Master to lead your team or want to discuss Agile transformation — I'd be glad to talk.</p>
       <div class="contact-links">
-        <a href="mailto:ianovych.andrii@gmail.com" class="contact-link">
+        <a href="/cdn-cgi/l/email-protection#472e262928313e242f69262923352e2e07202a262e2b6924282a" class="contact-link">
           <span class="contact-link-icon">✉</span>
           <div>
             <div class="contact-link-label">Email</div>
-            <div>ianovych.andrii@gmail.com</div>
+            <div><span class="__cf_email__" data-cfemail="1178707f7e676872793f707f7563787851767c70787d3f727e7c">[email&#160;protected]</span></div>
           </div>
         </a>
         <a href="https://www.linkedin.com/in/andriy-yanovych-2815121a2/" class="contact-link" target="_blank">
@@ -609,19 +609,24 @@ footer {
     </div>
     <div class="contact-form-area">
       <div class="form-title">Send a message</div>
-      <div class="form-row">
-        <label class="form-label">Your name</label>
-        <input type="text" class="form-input" placeholder="John Smith">
+      <div id="form-success" style="display:none; padding:24px; background:rgba(200,169,110,0.15); border:1px solid var(--accent2); color:var(--accent2); font-size:14px; letter-spacing:1px; text-align:center; margin-bottom:20px;">
+        ✓ Message sent! I'll get back to you soon.
       </div>
-      <div class="form-row">
-        <label class="form-label">Email</label>
-        <input type="email" class="form-input" placeholder="john@company.com">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Message</label>
-        <textarea class="form-input" placeholder="Tell me about your project or opportunity..."></textarea>
-      </div>
-      <button class="btn-send">Send Message →</button>
+      <form id="contact-form">
+        <div class="form-row">
+          <label class="form-label">Your name</label>
+          <input type="text" name="name" class="form-input" placeholder="John Smith" required>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-input" placeholder="john@company.com" required>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Message</label>
+          <textarea name="message" class="form-input" placeholder="Tell me about your project or opportunity..." required></textarea>
+        </div>
+        <button type="submit" class="btn-send">Send Message →</button>
+      </form>
     </div>
   </div>
 </section>
@@ -631,7 +636,7 @@ footer {
   <div class="footer-copy">© 2025 · Scrum Master &amp; Agile Leader</div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(entries => {
@@ -643,16 +648,34 @@ footer {
   }, { threshold: 0.08 });
   reveals.forEach(el => obs.observe(el));
 
-  // Skill bars animate on scroll
-  const bars = document.querySelectorAll('.skill-fill');
-  const barObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.width = e.target.dataset.width + '%';
+  // Formspree contact form
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('.btn-send');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      const data = new FormData(contactForm);
+      try {
+        const response = await fetch('https://formspree.io/f/mgononnd', {
+          method: 'POST', body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          contactForm.style.display = 'none';
+          document.getElementById('form-success').style.display = 'block';
+        } else {
+          btn.textContent = 'Error. Try again →';
+          btn.disabled = false;
+        }
+      } catch(err) {
+        btn.textContent = 'Error. Try again →';
+        btn.disabled = false;
       }
     });
-  }, { threshold: 0.3 });
-  bars.forEach(b => barObs.observe(b));
-</script>
-</body>
-</html>
+  }
+
+  // Skill bars animate on scroll
+  const bars = document.querySelectorAll('.skill-fill');
+  const barObs = new Inter
